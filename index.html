@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#f5f3ef">
+    <title>KasirKu - Sistem Kasir</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="glow1"></div>
+<div class="glow2"></div>
+<div class="tbox" id="tbox"></div>
+
+<!-- MODAL BAYAR -->
+<div class="mo" id="payModal">
+    <div class="mbox" id="payContent"></div>
+</div>
+
+<!-- MODAL STRUK -->
+<div class="mo" id="rcptModal">
+    <div class="mbox" id="rcptContent"></div>
+</div>
+
+<!-- MODAL EDIT -->
+<div class="mo" id="editModal">
+    <div class="mbox" id="editContent"></div>
+</div>
+
+<!-- MODAL TAMBAH BARANG -->
+<div class="mo" id="addModal">
+    <div class="mbox" style="padding:22px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;">
+            <h2 class="modal-title">Tambah Barang Baru</h2>
+            <button onclick="clAdd()" class="close-btn"><i class="fas fa-xmark"></i></button>
+        </div>
+        <form id="addF" onsubmit="hAdd(event)">
+            <div style="display:flex;flex-direction:column;gap:12px;">
+                <div>
+                    <label class="lbl">Gambar Barang</label>
+                    <div class="img-upload-box" id="aImgBox" onclick="document.getElementById('aImgInput').click()">
+                        <img id="aImgPreview" src="" alt="" style="display:none;">
+                        <div class="img-upload-placeholder" id="aImgPlaceholder">
+                            <i class="fas fa-camera"></i>
+                            <span>Ketuk untuk pilih gambar</span>
+                        </div>
+                    </div>
+                    <input type="file" id="aImgInput" accept="image/*" style="display:none;" onchange="hImgUpload(event,'a')">
+                    <input type="hidden" id="aImgData" value="">
+                </div>
+                <div>
+                    <label class="lbl">Nama Barang *</label>
+                    <input type="text" class="inp" id="aN" placeholder="Contoh: Es Teh" required>
+                </div>
+                <div>
+                    <label class="lbl">Kategori *</label>
+                    <select class="inp" id="aC" required>
+                        <option value="">Pilih</option>
+                    </select>
+                </div>
+                <div class="two-col">
+                    <div>
+                        <label class="lbl">Harga (Rp) *</label>
+                        <input type="number" class="inp" id="aP" placeholder="0" min="0" required>
+                    </div>
+                    <div>
+                        <label class="lbl">Stok *</label>
+                        <input type="number" class="inp" id="aS" placeholder="0" min="0" required>
+                    </div>
+                </div>
+                <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:2px;">
+                    <button type="button" class="btn-g" onclick="clAdd()">Batal</button>
+                    <button type="submit" class="btn-p btn-sm"><i class="fas fa-plus" style="margin-right:4px;"></i>Tambah</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- MODAL KATEGORI (tambah/edit) -->
+<div class="mo" id="catModal">
+    <div class="mbox" id="catContent"></div>
+</div>
+
+<!-- APP -->
+<div class="app">
+    <header class="app-hd">
+        <div style="display:flex;align-items:center;gap:10px;">
+            <div class="logo-box">
+                <i class="fas fa-cash-register"></i>
+            </div>
+            <div>
+                <h1 class="app-title">KasirKu</h1>
+                <p class="app-sub">Ketuk barang = tambah ke list &middot; Tahan = edit</p>
+            </div>
+        </div>
+        <button class="btn-g btn-sm" onclick="opAdd()">
+            <i class="fas fa-plus" style="margin-right:4px;"></i><span class="hide-sm">Tambah Barang</span><span class="show-sm">Barang</span>
+        </button>
+    </header>
+
+    <section class="p-left" id="panelCatalog">
+        <!-- Toggle view: Barang / Kategori -->
+        <div class="view-toggle">
+            <button class="vt-btn on" id="vtBarang" onclick="swView('barang')">
+                <i class="fas fa-th-large"></i>
+                <span>Barang</span>
+            </button>
+            <button class="vt-btn" id="vtKategori" onclick="swView('kategori')">
+                <i class="fas fa-folder"></i>
+                <span>Kategori</span>
+            </button>
+        </div>
+
+        <!-- VIEW: BARANG (katalog) -->
+        <div id="viewBarang">
+            <div class="search-bar">
+                <div class="sw" style="flex:1;">
+                    <i class="fas fa-search"></i>
+                    <input type="text" class="inp" id="sI" placeholder="Cari barang..." oninput="rCat()">
+                </div>
+                <select class="inp" id="sS" onchange="rCat()">
+                    <option value="name">Nama</option>
+                    <option value="pa">Harga Rendah</option>
+                    <option value="pd">Harga Tinggi</option>
+                    <option value="st">Stok Rendah</option>
+                </select>
+            </div>
+            <div id="cTabs" class="tabs-row"></div>
+            <div id="cGrid" class="catalog-grid"></div>
+            <div id="cEmpty" class="empty-catalog">
+                <i class="fas fa-box-open"></i>
+                Tidak ada barang
+            </div>
+        </div>
+
+        <!-- VIEW: KATEGORI -->
+        <div id="viewKategori" style="display:none;">
+            <div class="cat-view-header">
+                <div>
+                    <h2 class="cvh-title">Daftar Kategori</h2>
+                    <p class="cvh-sub">Ketuk kategori untuk lihat barang &middot; Tahan untuk edit</p>
+                </div>
+                <button class="btn-p btn-sm" onclick="opCat()">
+                    <i class="fas fa-plus" style="margin-right:4px;"></i>Kategori
+                </button>
+            </div>
+            <div id="catGrid" class="cat-grid"></div>
+        </div>
+    </section>
+
+    <aside class="p-right" id="panelCart">
+        <div class="c-hd">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+                <div>
+                    <h2 class="cart-title">List Belanja</h2>
+                    <p class="cart-sub" id="cCnt">0 item</p>
+                </div>
+                <button class="btn-g btn-xs" onclick="clrCart()" id="clrBtn" disabled>
+                    <i class="fas fa-broom" style="margin-right:3px;"></i>Kosongkan
+                </button>
+            </div>
+        </div>
+        <div class="c-list" id="cList"></div>
+        <div class="c-foot" id="cFoot">
+            <div class="foot-row">
+                <span class="foot-lbl">Subtotal</span>
+                <span class="foot-val" id="stTxt">Rp 0</span>
+            </div>
+            <div class="foot-row">
+                <span class="foot-lbl">Total Potongan</span>
+                <span class="foot-val-disc" id="dtTxt">- Rp 0</span>
+            </div>
+            <div class="foot-divider"></div>
+            <div class="foot-total">
+                <span class="foot-total-lbl">Total Bayar</span>
+                <span class="foot-total-val" id="gtTxt">Rp 0</span>
+            </div>
+            <button class="btn-p btn-block" onclick="opPay()" id="coBtn">
+                <i class="fas fa-receipt" style="margin-right:6px;"></i>Bayar
+            </button>
+        </div>
+    </aside>
+</div>
+
+<!-- MOBILE BOTTOM NAV -->
+<nav class="mobile-nav">
+    <button class="mn-btn on" id="mnCatalog" onclick="swPanel('catalog')">
+        <i class="fas fa-store"></i>
+        <span>Barang</span>
+    </button>
+    <button class="mn-btn" id="mnKategori" onclick="swPanel('kategori')">
+        <i class="fas fa-folder"></i>
+        <span>Kategori</span>
+    </button>
+    <button class="mn-btn cart-badge-wrap" id="mnCart" onclick="swPanel('cart')">
+        <i class="fas fa-cart-shopping"></i>
+        <span>Keranjang</span>
+        <span class="cart-badge" id="mnBadge" style="display:none;">0</span>
+    </button>
+</nav>
+
+<script src="script.js"></script>
+</body>
+</html>

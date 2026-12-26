@@ -1,0 +1,30 @@
+{
+  "items": [
+    {"id":1,"name":"Nasi Goreng Spesial","cat":"Makanan","price":25000,"stock":50,"img":"https://picsum.photos/seed/nasgor/400/300.jpg"},
+    {"id":2,"name":"Mie Ayam Bakso","cat":"Makanan","price":18000,"stock":35,"img":"https://picsum.photos/seed/mieaym/400/300.jpg"},
+    {"id":3,"name":"Ayam Geprek Sambal","cat":"Makanan","price":22000,"stock":42,"img":"https://picsum.photos/seed/aygp/400/300.jpg"},
+    {"id":4,"name":"Sate Ayam 10 Tusuk","cat":"Makanan","price":30000,"stock":20,"img":"https://picsum.photos/seed/satay/400/300.jpg"},
+    {"id":5,"name":"Bakso Urat Besar","cat":"Makanan","price":20000,"stock":28,"img":"https://picsum.photos/seed/baso/400/300.jpg"},
+    {"id":6,"name":"Es Teh Manis","cat":"Minuman","price":5000,"stock":100,"img":"https://picsum.photos/seed/esteh/400/300.jpg"},
+    {"id":7,"name":"Kopi Susu Gula Aren","cat":"Minuman","price":18000,"stock":60,"img":"https://picsum.photos/seed/kopsus/400/300.jpg"},
+    {"id":8,"name":"Jus Alpukat","cat":"Minuman","price":15000,"stock":25,"img":"https://picsum.photos/seed/jusal/400/300.jpg"},
+    {"id":9,"name":"Susu Coklat Dingin","cat":"Minuman","price":10000,"stock":45,"img":"https://picsum.photos/seed/suscok/400/300.jpg"},
+    {"id":10,"name":"Air Mineral 600ml","cat":"Minuman","price":4000,"stock":200,"img":"https://picsum.photos/seed/airmin/400/300.jpg"},
+    {"id":11,"name":"Charger USB-C 20W","cat":"Elektronik","price":85000,"stock":15,"img":"https://picsum.photos/seed/crg/400/300.jpg"},
+    {"id":12,"name":"Earphone Bluetooth","cat":"Elektronik","price":150000,"stock":8,"img":"https://picsum.photos/seed/ephn/400/300.jpg"},
+    {"id":13,"name":"Powerbank 10000mAh","cat":"Elektronik","price":120000,"stock":12,"img":"https://picsum.photos/seed/pwbnk/400/300.jpg"},
+    {"id":14,"name":"Kaos Polos Hitam","cat":"Pakaian","price":55000,"stock":30,"img":"https://picsum.photos/seed/kaos/400/300.jpg"},
+    {"id":15,"name":"Celana Jeans Slim","cat":"Pakaian","price":180000,"stock":3,"img":"https://picsum.photos/seed/jeans/400/300.jpg"},
+    {"id":16,"name":"Pulpen Pilot G2","cat":"Alat Tulis","price":12000,"stock":200,"img":"https://picsum.photos/seed/pulpen/400/300.jpg"},
+    {"id":17,"name":"Buku Tulis A5","cat":"Alat Tulis","price":8000,"stock":150,"img":"https://picsum.photos/seed/buku/400/300.jpg"}
+  ],
+  "categories": [
+    {"name":"Makanan","icon":"fa-utensils","color":"#ef4444"},
+    {"name":"Minuman","icon":"fa-mug-hot","color":"#06b6d4"},
+    {"name":"Elektronik","icon":"fa-bolt","color":"#2563eb"},
+    {"name":"Pakaian","icon":"fa-shirt","color":"#8b5cf6"},
+    {"name":"Alat Tulis","icon":"fa-pen","color":"#f59e0b"},
+    {"name":"Lainnya","icon":"fa-box","color":"#64748b"}
+  ],
+  "nextId": 18
+}
